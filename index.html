@@ -1,0 +1,513 @@
+<!doctype html>  
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Implementation of Social and Emotional Learning (SEL) in Our Schools</title>
+  <link rel="icon" href="logo.png" type="image/png">
+
+  <style>
+   :root {
+      --teal: #198ca7;
+      --gold: #fad24c;
+      --muted: #555;
+      --bg: #ffffff;
+      --max-width: 1100px;
+      --content-width: 700px;
+   }
+
+   html, body { height: 100%; margin: 0; }
+
+   body {
+      font-family: "Times New Roman", Times, serif;
+      background: var(--bg);
+      color: #111;
+      line-height: 1.6;
+      margin-top: 100px;
+   }
+
+   header.site-header {
+      background: white;
+      border-bottom: 4px solid var(--teal);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+   }
+
+  .wrap {
+  max-width: var(--max-width);
+  margin: 0;
+  padding: 28px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-brand {
+  margin-left: 0;
+}
+
+   .site-brand { display: flex; align-items: center; gap: 14px; }
+   .logo { width: 60px; height: auto; border-radius: 6px; }
+   .site-title { font-size: 20px; margin: 0; color: var(--teal); font-weight: bold; }
+   .site-sub { font-size: 13px; color: var(--muted); }
+
+   nav a {
+      color: var(--teal);
+      text-decoration: none;
+      margin-right: 16px;
+      font-size: 14px;
+      font-weight: bold;
+   }
+
+   nav a:hover { color: var(--gold); }
+
+   .article-wrap {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+      padding: 36px 32px;
+   }
+
+   main.article { max-width: var(--content-width); }
+
+   .kicker {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+   }
+
+   h1.title { font-size: 34px; margin: 8px 0 6px 0; line-height: 1.1; color: var(--teal); }
+   .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+   .lede { font-size: 18px; color: #222; margin-bottom: 20px; }
+   article p { margin: 14px 0; }
+
+   article h2 {
+      font-size: 22px;
+      margin: 40px 0 20px;
+      color: var(--teal);
+      border-left: 6px solid var(--gold);
+      padding-left: 10px;
+   }
+
+   article h3 { font-size: 18px; margin: 24px 0 10px; color: var(--teal); }
+
+   .in-article-image {
+      width: 100%;
+      border-radius: 6px;
+      margin: 18px 0;
+      border: 2px solid var(--gold);
+   }
+
+   .image-caption {
+      font-size: 12px;
+      color: var(--teal);
+      margin-top: 4px;
+      margin-bottom: 16px;
+      text-align: left;
+   }
+
+   .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(25,140,167,0.1);
+      margin-bottom: 18px;
+      border-top: 4px solid var(--teal);
+   }
+
+   .card h3 { margin: 0 0 8px 0; font-size: 16px; color: var(--gold); }
+
+   .btn {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+   }
+
+   .btn.facebook { background: #3b5998; }
+   .btn.twitter { background: #1da1f2; }
+   .btn.email { background: #4a4a4a; }
+
+   h1, h2, h3, h4, h5, h6 { color: #198ca7; }
+
+   footer.site-footer {
+      width: 100%;
+      margin: 0;
+      padding: 26px 20px;
+      font-size: 14px;
+      background: #fdfdfd;
+      border-top: 4px solid var(--gold);
+      color: #444;
+   }
+
+   footer.site-footer .wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+   }
+
+   @media (max-width:900px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 22px; }
+   }
+
+   .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(25,140,167,0.1);
+   }
+
+   .carousel-container img { width: 100%; display: block; border-radius: 6px; }
+   .carousel-slide { display: none; }
+
+   #scrollTopBtn {
+      display: none;
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      z-index: 99;
+      font-size: 18px;
+      border: none;
+      outline: none;
+      background-color: var(--teal);
+      color: white;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+   }
+
+   #scrollTopBtn:hover {
+      background-color: var(--gold);
+      color: #111;
+   }
+
+   .sidebar-links ul { list-style: none; padding-left: 0; }
+   .sidebar-links li { margin-bottom: 10px; }
+   .sidebar-links a { color: var(--teal); text-decoration: none; font-weight: 600; }
+   .sidebar-links a:hover { color: var(--gold); }
+   /* Mobile responsive adjustments */
+@media (max-width: 900px) {
+  body {
+    margin-top: 80px;
+    font-size: 16px;
+  }
+
+  header.site-header .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 15px;
+  }
+
+  .article-wrap {
+    display: block;
+    padding: 16px;
+  }
+
+  main.article {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  aside.sidebar {
+    margin-top: 24px;
+  }
+
+  iframe {
+    width: 100%;
+    height: auto;
+  }
+
+  .carousel-container {
+    max-width: 100%;
+  }
+
+  .in-article-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  footer.site-footer .wrap {
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  h1.title {
+    font-size: 26px;
+  }
+
+  article h2 {
+    font-size: 20px;
+  }
+
+  article h3 {
+    font-size: 16px;
+  }
+
+  .site-title {
+    font-size: 18px;
+  }
+
+  .site-sub {
+    font-size: 12px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="site-brand">
+        <img class="logo" src="logo.png" alt="Schoolwell logo">
+        <div>
+          <div class="site-title">Social and Emotional Learning</div>
+          <div class="site-sub">The emerging teacher semester one</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-wrap">
+    <main class="article" id="main-content">
+      <div class="kicker">Feature</div>
+      <h1 id="article-title" class="title">Implementation of Social and Emotional Learning (SEL) in Our Schools</h1>
+      <div class="meta">By Schoolwell team — Published September 30, 2025</div>
+
+      <p class="lede">
+        To foster personal development and positive relationships, the implementation of Social and Emotional Learning (SEL) in schools should be prioritized. Enid Bennett High School launched its own SEL programme and developed a handbook to guide staff. While guidance counselors and deans of discipline had long provided support for students, it became evident that a school-wide approach was necessary. SEL should start early — from pre-school through tertiary education — so students grow into well-rounded, compassionate citizens.
+      </p>
+
+      <button onclick="topFunction()" id="scrollTopBtn" title="Go to top">Scroll to the Top</button>
+
+      <img class="in-article-image" src="sherina website.jpg" alt="Teacher and students in a circle">
+      <div class="image-caption">Image (Fraser, 2025)</div>
+
+      <h2 id="video">Short Video on How Social and Emotional Learning helps students become better people</h2>
+<div style="background:#f3f3f3;border-radius:8px;padding:20px;text-align:center;margin:12px 0;">
+  <div style="max-width:560px;margin:0 auto;">
+    <video width="560" height="315" controls>
+      <source src="Symposium Video .mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="small" style="margin-top:8px;">Video: How Social and Emotional Learning helps students</div>
+  </div>
+</div>
+
+
+      <h2 id="implementation">Implementation In Our Schools</h2>
+      <p>The SEL programme was officially introduced to the school’s curriculum and is now being integrated across classrooms and school-wide practices. Below are classroom and school-wide practices that form the backbone of a successful SEL ecosystem.</p>
+
+      <img class="in-article-image" src="classroom.jpg" alt="Teacher and students in a circle">
+      <div class="image-caption">(Getty Image)</div>
+
+      <h3>Classroom Practices</h3>
+      <ol>
+        <li>
+          <strong>Morning check-ins</strong>
+          <p><em>Purpose:</em> Helps students transition into the school day with self-awareness and a sense of belonging.</p>
+          <p><em>How it works:</em> Teachers greet students individually, use emotion charts, or conduct quick reflective prompts.</p>
+          <p><em>Impact:</em> Encourages students to name and regulate their emotions while building teacher-student trust.</p>
+        </li>
+
+        <li style="margin-top:10px;">
+          <strong>Restorative circles</strong>
+          <p><em>Purpose:</em> Provides a structured space for students to share thoughts, resolve conflicts, and strengthen community bonds.</p>
+          <p><em>How it works:</em> Students sit in a circle with a facilitator guiding respectful discussion.</p>
+          <p><em>Impact:</em> Reduces disciplinary issues, promotes accountability, and teaches conflict resolution skills.</p>
+        </li>
+
+        <li style="margin-top:10px;">
+          <strong>Mindfulness activities</strong>
+          <p><em>Purpose:</em> Strengthens students’ ability to self-manage stress, focus attention, and remain calm under pressure.</p>
+          <p><em>How it works:</em> Short guided breathing, meditation, or reflection exercises before tests, after recess, or during transitions.</p>
+          <p><em>Impact:</em> Increases focus, reduces anxiety, and supports emotional regulation.</p>
+        </li>
+
+        <li style="margin-top:10px;">
+          <strong>Collaborative group work</strong>
+          <p><em>Purpose:</em> Promotes teamwork, communication, and empathy among peers.</p>
+          <p><em>How it works:</em> Students engage in projects or problem-solving activities where each member contributes.</p>
+          <p><em>Impact:</em> Builds relationship skills, encourages listening and compromise.</p>
+        </li>
+      </ol>
+
+      <!-- ✅ NEW SECTION ADDED HERE -->
+      <h2>School-wide Practices</h2>
+
+      <h3>Safe, Inclusive Policies</h3>
+      <p><em>Purpose:</em> Ensures every student feels respected, valued, and protected regardless of background, ability, or identity.</p>
+      <p><em>How it works:</em></p>
+      <ul>
+        <li>Clear anti-bullying and non-discrimination policies.</li>
+        <li>Spaces where student voices influence school rules.</li>
+        <li>Celebrating cultural diversity through events and curriculum.</li>
+      </ul>
+      <p><em>Impact:</em> Builds trust, reduces exclusion, and creates an environment where students can thrive emotionally and academically.</p>
+
+      <h3>Peer Mentoring Programs</h3>
+      <p><em>Purpose:</em> Strengthens connections between students and promotes empathy and responsibility.</p>
+      <p><em>How it works:</em></p>
+      <ul>
+        <li>Older students mentor younger ones in academics, problem-solving, and social skills.</li>
+        <li>Structured peer buddy systems during transitions (e.g., first-year orientation).</li>
+      </ul>
+      <p><em>Impact:</em> Mentors develop leadership and empathy, while mentees gain support, guidance, and a sense of belonging.</p>
+
+      <h3>Teacher Training on SEL</h3>
+      <p><em>Purpose:</em> Equips educators with the tools to model SEL competencies and integrate them into instruction.</p>
+      <p><em>How it works:</em></p>
+      <ul>
+        <li>Professional development workshops on emotional regulation, trauma-informed practices, and inclusive teaching.</li>
+        <li>Ongoing peer-learning communities for teachers to share SEL strategies.</li>
+      </ul>
+      <p><em>Impact:</em> Teachers become role models for emotional intelligence, leading to consistent SEL practices across classrooms.</p>
+
+      <h2 id="schoolwide">Why School-wide SEL Matters</h2>
+      <img class="in-article-image" src="getty image.jpg" alt="Teacher and students in a circle">
+      <div class="image-caption">(Getty Image)</div>
+
+      <p>
+        By creating a shared culture of empathy and respect that extends beyond individual classrooms, SEL values are reinforced in every interaction—whether in the classroom, playground, cafeteria, or assemblies—ensuring consistency so students experience SEL as a way of life rather than an occasional lesson. Together, classroom and school-wide practices form a continuous ecosystem that supports students from the start of their day to every part of their school experience.
+      </p>
+    </main>
+
+    <aside class="sidebar" aria-labelledby="sidebar-heading">
+      <div class="card sidebar-links">
+        <h3 id="sidebar-heading">Article Sections</h3>
+        <ul>
+          <li><a href="#article-title">Feature</a></li>
+          <li><a href="#implementation">Implementation In Our Schools</a></li>
+          <li><a href="#schoolwide">Why School-wide SEL Matters</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Quick facts</h3>
+        <p class="small"><strong>Where to start:</strong> Begin SEL programming in early years and scaffold across grades.</p>
+        <p class="small"><strong>Impact:</strong> Improved emotional regulation, reduced disciplinary issues, stronger school culture.</p>
+      </div>
+
+       <div class="card">
+    <h3>PDF Resource</h3>
+    <a href="4.+Curriculum+Innovation+through+SEL+Assessment+-+Implications+for+Educational+Strategy.doc.pdf" target="_blank">
+      <img src="pdf-thumbnail.jpg" 
+           alt="PDF Preview Thumbnail" 
+           style="width:100%;border:2px solid var(--gold);border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+    </a>
+    <div class="small" style="margin-top:8px;font-weight:bold;color:var(--teal);">
+      Curriculum Innovation through SEL Assessment: Implications for Educational Strategy
+    </div>
+    <a href="4.+Curriculum+Innovation+through+SEL+Assessment+-+Implications+for+Educational+Strategy.doc.pdf" 
+       download 
+       style="display:inline-block;margin-top:10px;padding:8px 14px;
+              background:var(--teal);color:white;font-weight:bold;
+              border-radius:6px;text-decoration:none;">
+       ⬇ Download PDF
+    </a>
+  </div>
+
+      <div class="card">
+        <h3>Moments of Growth</h3>
+        <div class="carousel-container">
+          <div class="carousel-slide fade">
+            <img src="nigga.jpg" alt="Students working together">
+          </div>
+          <div class="carousel-slide fade">
+            <img src="niggatron.jpg" alt="SEL activity in school">
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+   <footer class="site-footer">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <div>© Copyright shernia small 2025 | All Rights Reserved </div>
+        <div style="color:var(--muted);font-size:13px;">  | Built with ❤️ to support education & wellbeing</div>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px;">
+        <strong>Partners:</strong> Shernia Small | Daniel Henry | Gabbriel Robinson | Gabrielle Smith | Shejoy Huntley
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px;">
+        Images and resources © respective owners. Website designed by Shernia Small.
+      </div>
+  </div>
+</footer>
+
+  <script>
+  let slideIndex = 0;
+  showSlides();
+
+  function showSlides() {
+    let slides = document.getElementsByClassName("carousel-slide");
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) {slideIndex = 1}    
+    slides[slideIndex-1].style.display = "block";  
+    setTimeout(showSlides, 4000);
+  }
+
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  window.onscroll = function() {scrollFunction()};
+
+  function scrollFunction() {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+      scrollTopBtn.style.display = "block";
+    } else {
+      scrollTopBtn.style.display = "none";
+    }
+  }
+
+  function topFunction() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  </script>
+</body>
+</html>
